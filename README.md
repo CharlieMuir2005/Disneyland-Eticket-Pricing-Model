@@ -56,6 +56,10 @@ The bundle discounts apply to the tickets only, not to admission. The 10-Ride an
 | Total with admission, Average-Season | $204.35 | $215.48 | $231.83 |
 | Total with admission, High-Season | $250.35 | $262.49 | $292.85 |
 
+![Bundle pricing by season for adults](images/bundle-chart.png)
+
+*Adult bundle prices with admission included, by season. Bundle tickets move from 1.0x to 1.2x and the E-Ticket Premium from 1.0x to 2.0x between Low-Season and High-Season.*
+
 Stacking works by simple addition. In Low-Season, a 10-Ride Bundle ($125.96) plus an E-Ticket Premium ($34.43) costs $160.38 and gives a guest 14 tickets, with 6 of them E tickets.
 
 ### Seasonal pricing
@@ -114,10 +118,18 @@ All figures are for Disneyland Park day guests at Average-Season prices.
 | Change vs today's $1.55B | +12.6% | +14.3% | +16.3% |
 | Break-even attendance decline | 11.2% | 12.5% | 14.0% |
 
+![Estimated annual revenue, today versus the new system](images/revenue-chart.png)
+
+*Estimated annual day-guest ticket revenue at Average-Season prices. Today's figure is a modeled estimate, not a Disney-reported number.*
+
 - In the Base scenario, attendance could fall about 12.5% before revenue drops below today's level.
 - With attendance flat, Disney could cut admission by about 14.3% and still match today's revenue.
 - A family of four (2 adults, 2 children) would pay $801 (10-Ride Bundle), $844 (15-Ride Bundle) or $901 (E-Ticket Premium) for a day, against $707 for today's admission.
 - The 14.3% gain is an upper bound. The model keeps today's admission and adds ticket revenue on top, so the gain is built in.
+
+![Family of four daily cost, new system versus today](images/family-chart.png)
+
+*Daily cost for a family of two adults and two children at Average-Season prices. The green bars are the new system, including admission. The gold bars are today's admission alone.*
 
 ## Recommendation
 
@@ -133,6 +145,7 @@ Run a limited pilot of the 10-Ride Bundle, 15-Ride Bundle and E-Ticket Premium a
 | File | What it is |
 | --- | --- |
 | `Disneyland_Attraction_Pricing_Model.xlsx` | The full model: Executive Summary, Source Log, Bundles + Pricing, Family Affordability, Revenue Model, Historic vs Modern Tiers, Assumptions |
+| `images/` | The three charts shown in this README, exported from the workbook |
 | `classify_attractions.py` | Assigns each attraction a tier from its wait time and saves it to the database |
 | `pricing_model.py` | Prints the inflation-adjusted price for each historic ticket (a quick check) |
 | `final_pricing.py` | Writes the two pricing CSVs below |
