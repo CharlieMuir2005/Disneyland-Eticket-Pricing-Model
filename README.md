@@ -14,7 +14,11 @@ Under today's system, one admission price covers the park. Under this model, adm
 
 ### Sort the 43 attractions into tiers
 
+Disneyland's original A to E ratings cannot be reused today. Many current attractions did not exist in the A-E era, and how popular the older ones are has changed. So the model builds the tiers again from current data.
+
 Each Disneyland Park attraction is assigned a tier from its average wait time (Thrill Data, August 16 to September 15, 2026): A is up to 5 minutes, B up to 8, C up to 12, D up to 23, and E is anything longer. Six attractions with no trackable wait time (such as Main Street Vehicles and the Sleeping Beauty Castle Walkthrough) go straight into tier A. The result is 11 A, 8 B, 8 C, 9 D and 7 E attractions.
+
+`classify_attractions.py` reads each attraction's average wait time from the SQLite database and writes its tier back to the database, so a tier reflects how busy a ride is now, not how it was rated decades ago. The Historic vs Modern Tiers tab in the workbook compares the two.
 
 ### Price each ticket
 
