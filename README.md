@@ -119,14 +119,20 @@ All figures are for Disneyland Park day guests at Average-Season prices.
 - A family of four (2 adults, 2 children) would pay $801 (10-Ride Bundle), $844 (15-Ride Bundle) or $901 (E-Ticket Premium) for a day, against $707 for today's admission.
 - The 14.3% gain is an upper bound. The model keeps today's admission and adds ticket revenue on top, so the gain is built in.
 
-Recommendation: pilot the 10-Ride Bundle, 15-Ride Bundle and E-Ticket Premium before any full launch. See the memo for the full case.
+## Recommendation
+
+Run a limited pilot of the 10-Ride Bundle, 15-Ride Bundle and E-Ticket Premium at Disneyland Park before any full launch. The model cannot predict how guests would actually react, and a pilot tests exactly that.
+
+- **Lead with the 15-Ride Bundle.** It costs $2.35 per ticket against $2.42 for the 10-Ride Bundle in Average-Season, so it works as an upsell.
+- **Test the E-Ticket Premium discount in the pilot.** The 12% discount is my own assumption, and once 10% of tickets go unused the effective discount falls to 2.2%. Because it can be bought alone or added to a 10-Ride Bundle, the pilot should compare a deeper discount against 12% and measure how many guests stack the two.
+- **Position the E-Ticket Premium against Lightning Lane.** It works out to $12.91 to $16.14 per ride actually taken, against $20 to $40 for a Lightning Lane Single Pass.
+- **Track what the model cannot supply:** attendance against the 12.5% break-even, the share of tickets guests leave unused, the mix of bundle purchases, and how often guests stack an E-Ticket Premium on a 10-Ride Bundle. Then replace the three assumed inputs with Disney's own data and rerun the model.
 
 ## What is in this repo
 
 | File | What it is |
 | --- | --- |
 | `Disneyland_Attraction_Pricing_Model.xlsx` | The full model: Executive Summary, Source Log, Bundles + Pricing, Family Affordability, Revenue Model, Historic vs Modern Tiers, Assumptions |
-| `Disneyland_E-Ticket_Memo.pdf` | Recommendation memo on whether to pilot the system |
 | `classify_attractions.py` | Assigns each attraction a tier from its wait time and saves it to the database |
 | `pricing_model.py` | Prints the inflation-adjusted price for each historic ticket (a quick check) |
 | `final_pricing.py` | Writes the two pricing CSVs below |
