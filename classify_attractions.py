@@ -1,30 +1,33 @@
 import sqlite3
 
+from config import DB_FILE, TIER_CUTOFFS, TOP_TIER
+
+
 def assign_tier(wait_time):
-    if wait_time <= 5:
-        return 'A'
-    elif wait_time <= 8:
-        return 'B'
-    elif wait_time <= 12:
-        return 'C'
-    elif wait_time <= 23:
-        return 'D'
-    else:
-        return 'E'
+    """Return the tier (A to E) for an average wait time in minutes."""
+    for tier, cutoff in TIER_CUTOFFS:
+        if wait_time <= cutoff:
+            return tier
+    return TOP_TIER
 
-connection = sqlite3.connect('disneyland.db')
-cursor = connection.cursor()
 
-cursor.execute('SELECT name, wait_time, tier FROM attractions')
-results = cursor.fetchall()
+def main():
+    connection = sqlite3.connect(DB_FILE)
+    cursor = connection.cursor()
 
-for row in results:
-    name = row[0]
-    wait_time = row[1]
-    tier = assign_tier(wait_time)
-    print(name, wait_time, tier)
-    cursor.execute('UPDATE attractions SET tier = ? WHERE name = ?', (tier, name))
+    cursor.execute('SELECT name, wait_time, tier FROM attractions')
+    results = cursor.fetchall()
 
-connection.commit()
+    for row in results:
+        name = row[0]
+        wait_time = row[1]
+        tier = assign_tier(wait_time)
+        print(name, wait_time, tier)
+        cursor.execute('UPDATE attractions SET tier = ? WHERE name = ?', (tier, name))
 
-connection.close()
+    connection.commit()
+    connection.close()
+
+
+if __name__ == '__main__':
+    main()

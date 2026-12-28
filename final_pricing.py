@@ -1,66 +1,50 @@
-import sqlite3
 import csv
+import os
+import sqlite3
+
+from config import BASE_DIR, CPI_AUG_2026, CPI_BY_YEAR, DB_FILE
+
+LAND_CSV = os.path.join(BASE_DIR, 'attraction_pricing_by_land.csv')
+TIER_CSV = os.path.join(BASE_DIR, 'attraction_pricing_by_tier.csv')
 
 
-CPI_2026 = 334.98
-
-cpi_by_year = {
-    1955: 26.8,
-    1956: 27.2,
-    1959: 29.1,
-}
-
-connection = sqlite3.connect('disneyland.db')
-cursor = connection.cursor()
-
-cursor.execute('SELECT tier, year, price_cents FROM historical_tickets')
-ticket_rows = cursor.fetchall()
-
-modern_price_by_tier = {}
-
-for row in ticket_rows:
-    tier = row[0]
-    year = row[1]
-    price_cents = row[2]
-    old_cpi = cpi_by_year[year]
-    modern_price = round((price_cents * (CPI_2026 / old_cpi)) / 100, 2)
-    modern_price_by_tier[tier] = modern_price
-
-cursor.execute('SELECT name, land, tier FROM attractions ORDER BY land, name')
-attraction_rows = cursor.fetchall()
-
-csvfile = open('attraction_pricing_by_land.csv', 'w', newline='')
-writer = csv.writer(csvfile)
-writer.writerow(['name', 'land', 'tier', 'price'])
-
-for row in attraction_rows:
-    name = row[0]
-    land = row[1]
-    tier = row[2]
-    price = modern_price_by_tier[tier]
-    print(name, land, tier, price)
-    writer.writerow([name, land, tier, price])
-
-csvfile.close()
-
-cursor.execute('SELECT name, land, tier FROM attractions ORDER BY tier, name')
-tier_rows = cursor.fetchall()
-
-csvfile2 = open('attraction_pricing_by_tier.csv', 'w', newline='')
-writer2 = csv.writer(csvfile2)
-writer2.writerow(['name', 'land', 'tier', 'price'])
-
-for row in tier_rows:
-    name = row[0]
-    land = row[1]
-    tier = row[2]
-    price = modern_price_by_tier[tier]
-    writer2.writerow([name, land, tier, price])
-
-csvfile2.close()
+def modern_price(price_cents, year):
+    """Historic ticket price in cents -> 2026 dollars, adjusted by CPI-U."""
+    return round((price_cents * (CPI_AUG_2026 / CPI_BY_YEAR[year])) / 100, 2)
 
 
+def modern_price_by_tier(cursor):
+    prices = {}
+    cursor.execute('SELECT tier, year, price_cents FROM historical_tickets')
+    for tier, year, price_cents in cursor.fetchall():
+        prices[tier] = modern_price(price_cents, year)
+    return prices
 
 
+def write_csv(path, rows, prices, echo=False):
+    with open(path, 'w', newline='') as csvfile:
+        writer = csv.writer(csvfile)
+        writer.writerow(['name', 'land', 'tier', 'price'])
+        for name, land, tier in rows:
+            price = prices[tier]
+            if echo:
+                print(name, land, tier, price)
+            writer.writerow([name, land, tier, price])
 
 
+def main():
+    connection = sqlite3.connect(DB_FILE)
+    cursor = connection.cursor()
+    prices = modern_price_by_tier(cursor)
+
+    cursor.execute('SELECT name, land, tier FROM attractions ORDER BY land, name')
+    write_csv(LAND_CSV, cursor.fetchall(), prices, echo=True)
+
+    cursor.execute('SELECT name, land, tier FROM attractions ORDER BY tier, name')
+    write_csv(TIER_CSV, cursor.fetchall(), prices)
+
+    connection.close()
+
+
+if __name__ == '__main__':
+    main()

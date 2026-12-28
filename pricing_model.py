@@ -1,28 +1,23 @@
 import sqlite3
 
-CPI_2026 = 334.98
+from config import DB_FILE, CPI_AUG_2026, CPI_BY_YEAR
 
-connection = sqlite3.connect('disneyland.db')
-cursor = connection.cursor()
 
-cursor.execute('SELECT tier, year, price_cents FROM historical_tickets')
-results = cursor.fetchall()
+def main():
+    connection = sqlite3.connect(DB_FILE)
+    cursor = connection.cursor()
 
-cpi_by_year = {
-    1955: 26.8,
-    1956: 27.2,
-    1959: 29.1,
-}
+    cursor.execute('SELECT tier, year, price_cents FROM historical_tickets')
+    results = cursor.fetchall()
 
-for row in results:
-    tier = row[0]
-    year = row[1]
-    price_cents = row[2]
+    for tier, year, price_cents in results:
+        old_cpi = CPI_BY_YEAR[year]
+        modern_price_cents = price_cents * (CPI_AUG_2026 / old_cpi)
+        modern_price_dollars = modern_price_cents / 100
+        print(tier, year, price_cents, round(modern_price_dollars, 2))
 
-    old_cpi = cpi_by_year[year]
-    modern_price_cents = price_cents * (CPI_2026 / old_cpi)
-    modern_price_dollars = modern_price_cents / 100
+    connection.close()
 
-    print(tier, year, price_cents, round(modern_price_dollars, 2))
 
-connection.close()
+if __name__ == '__main__':
+    main()

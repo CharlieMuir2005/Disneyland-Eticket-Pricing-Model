@@ -64,7 +64,7 @@ The bundle discounts apply to the tickets only, not to admission. The 10-Ride an
 
 *Adult bundle prices with admission included, by season. Bundle tickets move from 1.0x to 1.2x and the E-Ticket Premium from 1.0x to 2.0x between Low-Season and High-Season.*
 
-Stacking works by simple addition. In Low-Season, a 10-Ride Bundle ($125.96) plus an E-Ticket Premium ($34.43) costs $160.38 and gives a guest 14 tickets, with 6 of them E tickets.
+Stacking works by simple addition. In Low-Season, a 10-Ride Bundle ($125.96) plus an E-Ticket Premium ($34.43) costs $160.38 before rounding each price (the two rounded prices shown add to $160.39) and gives a guest 14 tickets, with 6 of them E tickets.
 
 ### Seasonal pricing
 
@@ -112,6 +112,32 @@ The revenue model covers day guests only (8,668,500 a year: 17,337,000 Disneylan
 
 No source exists for how guests would actually split, so these shares are assumptions and the workbook tests them. Guests who buy individual tickets are priced with the Base basket. The model compares revenue per guest under the new system with today's admission revenue ($1.55B at Average-Season prices) and works out how far attendance could fall before the new system stops paying for itself. Every calculation in the workbook is a live Excel formula, and every input is traced to the Source Log tab.
 
+### Demand response (hypothetical)
+
+Everything above holds attendance fixed. A higher or lower total cost would change how many guests come, so the model adds one adjustable input, the price elasticity of attendance. It says how many percent attendance moves for each 1% change in what the average guest pays. The rule is linear: attendance change = elasticity x % change in cost per guest. In the Base scenario the new system costs the average guest $204.94 against $179.34 for today's admission, which is 14.27% more, so an illustrative elasticity of -0.5 cuts attendance by 7.14% and leaves revenue 6.12% above today's.
+
+The elasticity is my assumption, not Disney data, and the workbook tests values from 0 to -2.0. An admission price cut of 0% to 30% is a second adjustable input, because the obvious way to soften a 14% increase is to lower the price of getting in. The workbook answers "does a cut ever pay?" with two grids, each shown below.
+
+**Grid 1: attendance held at a level I choose.** The first grid tests each admission price cut against attendance changes that I type in by hand, from +10% to -20%, with no elasticity involved. In every column the best cut is 0%, because with attendance fixed a cut only lowers revenue per guest. The right-hand column shows how much room a cut leaves. With no cut, attendance can fall 12.5% and revenue still matches today's. At a 10% cut it can fall only 4.1%, and at a 15% cut or more attendance has to rise.
+
+![Revenue change versus today by admission price cut and attendance change](images/attendance-heatmap.png)
+
+*Annual revenue against today's system (Base scenario, Average-Season prices). Green is more revenue than today, red is less. Each column is a typed-in attendance change, not a modeled one.*
+
+**Grid 2: attendance responds to price. This is the result that matters.** The second grid replaces the typed-in attendance change with the elasticity rule, so a cut can win guests back. It is the only view that tests whether lowering admission can pay for itself.
+
+![Revenue change versus today by admission price cut and price elasticity](images/elasticity-heatmap.png)
+
+*Annual revenue against today's system for admission price cuts of 0% to 30% and elasticities of 0 to -2.0 (Base scenario, Average-Season prices). Green is more revenue than today, red is less. The values are the grid on the Revenue Model tab, and the elasticities are hypothetical.*
+
+Three results hold whatever value is chosen:
+
+- **The new system matches today's revenue at an elasticity of about -0.88.** If guests are less price-sensitive than that, it earns more. If they are more sensitive, it earns less.
+- **An admission price cut raises revenue only if elasticity is below about -0.78.** In the grid, the best cut is 0% at every elasticity from 0 to -0.75, 15% at -1.0, and 30% (the edge of the range) at -1.5 and -2.0. An elasticity below -1.0 would mean Disney already earns more by cutting today's admission, which is unlikely if it prices for revenue, although capacity limits and profit goals can change that.
+- **A 15% cut leaves revenue within 1 point of today's at every elasticity.** It brings the average guest's cost back to $178.04, almost exactly today's $179.34, so there is no change in price for guests to react to.
+
+The pilot recommendation below follows from this grid. A cut costs revenue unless guests are very price-sensitive, so the base plan keeps today's admission.
+
 ## Headline results
 
 All figures are for Disneyland Park day guests at Average-Season prices.
@@ -127,9 +153,10 @@ All figures are for Disneyland Park day guests at Average-Season prices.
 *Estimated annual day-guest ticket revenue at Average-Season prices. Today's figure is a modeled estimate, not a Disney-reported number.*
 
 - In the Base scenario, attendance could fall about 12.5% before revenue drops below today's level.
-- With attendance flat, Disney could cut admission by about 14.3% and still match today's revenue.
+- With attendance flat, Disney could cut admission prices by about 14.3% and still match today's revenue.
 - A family of four (2 adults, 2 children) would pay $801 (10-Ride Bundle), $844 (15-Ride Bundle) or $901 (E-Ticket Premium) for a day, against $707 for today's admission.
-- The 14.3% gain is an upper bound. The model keeps today's admission and adds ticket revenue on top, so the gain is built in.
+- The 14.3% gain is an upper bound. The model keeps today's admission and adds ticket revenue on top, so the gain is built in, and it assumes attendance does not fall.
+- If guests respond to the higher cost, the new system matches today's revenue at an elasticity of about -0.88. At an illustrative -0.5, attendance falls 7.1% and revenue is still 6.1% above today's. The elasticity is hypothetical. Both heatmaps are in [Demand response](#demand-response-hypothetical).
 
 ![Family of four daily cost, new system versus today](images/family-chart.png)
 
@@ -142,31 +169,38 @@ Run a limited pilot of the 10-Ride Bundle, 15-Ride Bundle and E-Ticket Premium a
 - **Lead with the 15-Ride Bundle.** It costs $2.35 per ticket against $2.42 for the 10-Ride Bundle in Average-Season, so it works as an upsell.
 - **Test the E-Ticket Premium discount in the pilot.** The 12% discount is my own assumption, and once 10% of tickets go unused the effective discount falls to 2.2%. Because it can be bought alone or added to a 10-Ride Bundle, the pilot should compare a deeper discount against 12% and measure how many guests stack the two.
 - **Position the E-Ticket Premium against Lightning Lane.** It works out to $12.91 to $16.14 per ride actually taken, against $20 to $40 for a Lightning Lane Single Pass.
-- **Track what the model cannot supply:** attendance against the 12.5% break-even, the share of tickets guests leave unused, the mix of bundle purchases, and how often guests stack an E-Ticket Premium on a 10-Ride Bundle. Then replace the three assumed inputs with Disney's own data and rerun the model.
+- **Track what the model cannot supply:** attendance against the 12.5% break-even (the same test as the -0.88 elasticity), the share of tickets guests leave unused, the mix of bundle purchases, and how often guests stack an E-Ticket Premium on a 10-Ride Bundle. Then replace the assumed inputs, including the elasticity, with Disney's own data and rerun the model.
 
 ## What is in this repo
 
 | File | What it is |
 | --- | --- |
-| `Disneyland_Attraction_Pricing_Model.xlsx` | The full model: Executive Summary, Source Log, Bundles + Pricing, Family Affordability, Revenue Model, Historic vs Modern Tiers, Assumptions |
-| `images/` | The three charts shown in this README, exported from the workbook |
+| `Disneyland_Attraction_Pricing_Model.xlsx` | The full model: Executive Summary, Source Log, Bundles + Pricing, Family Affordability, Revenue Model, Historic vs Modern Tiers, Assumptions, Checks |
+| `images/` | The five charts shown in this README: three exported from the workbook and two heatmaps drawn from the Revenue Model grids |
+| `config.py` | The shared inputs (CPI values and tier cutoffs) that every script reads |
+| `build_db.py` | Rebuilds `disneyland.db` from scratch |
 | `classify_attractions.py` | Assigns each attraction a tier from its wait time and saves it to the database |
 | `pricing_model.py` | Prints the inflation-adjusted price for each historic ticket (a quick check) |
 | `final_pricing.py` | Writes the two pricing CSVs below |
 | `attraction_pricing_by_land.csv` | 43 attractions with tier and modern price, sorted by land |
 | `attraction_pricing_by_tier.csv` | The same data sorted by tier |
 | `disneyland.db` | SQLite database with the `attractions` and `historical_tickets` tables |
+| `validate.py` | Checks that the database, CSV files, README and workbook agree with each other |
 
 ## How to run the scripts
 
-Python 3 only, with no extra packages.
+Python 3 only, with no extra packages. Run these from the repo folder:
 
 ```
+python3 build_db.py
 python3 classify_attractions.py
 python3 final_pricing.py
+python3 validate.py
 ```
 
-`classify_attractions.py` updates the `tier` column in `disneyland.db`. `final_pricing.py` then rebuilds both CSV files from the database. `pricing_model.py` can be run on its own to check the adjusted historic prices.
+`build_db.py` rebuilds `disneyland.db` from scratch (skip it to keep the existing database). `classify_attractions.py` fills the `tier` column from the wait times. `final_pricing.py` writes both CSV files. `validate.py` then checks that the database, the CSVs, the README and the workbook agree, and prints PASS or FAIL for each check. The CPI values and tier cutoffs live in `config.py`, so changing one number there changes every script. `pricing_model.py` can be run on its own to check the adjusted historic prices.
+
+`validate.py` also compares the individual ticket prices with the workbook if `openpyxl` is installed (`pip install openpyxl`) and the workbook has been opened and saved once in Excel. Inside the workbook, the Checks tab runs its own PASS/FAIL tests on the formulas.
 
 ## Sources
 
@@ -178,14 +212,22 @@ Sources are logged in the workbook's Source Log tab with the link, date accessed
 - Attendance: 17,337,000 for Disneyland Park in 2024.
 - Lightning Lane prices and history: trade and fan sources listed in the Source Log.
 
+## Sourced, calculated and assumed
+
+| Type | What it covers |
+| --- | --- |
+| Sourced | Historic A-E ticket prices and the 1972 bundle discounts, CPI-U, attraction wait times, the 2024 attendance figure, Disneyland admission prices, Lightning Lane prices, the 50% passholder share (a 2021 analyst estimate) |
+| Calculated | Modern ticket prices, attraction tiers, bundle and total prices, revenue per guest, annual revenue, break-even attendance and admission price cut, the break-even elasticity |
+| Assumed | The 12% E-Ticket Premium discount, the guest mix in each scenario, the 12.5% child share, the 10% unused-ticket share, the child bundle discount rates, the individual-ticket baskets, using the Lightning Lane price swings as seasonal multipliers, and the price elasticity (hypothetical) |
+
 ## Limitations
 
-- Admission is held at today's price, so the revenue gain is an upper bound.
+- Admission is held at today's price, so the revenue gain is an upper bound unless attendance responds.
 - The break-even counts ticket revenue only and ignores food, merchandise and other spending.
-- The 12.5% child share, the 10% unused-ticket share and the 12% E-Ticket Premium discount are my assumptions, not sourced figures. The workbook tests them in sensitivity tables.
+- The 12.5% child share, the 10% unused-ticket share, the 12% E-Ticket Premium discount and the elasticity are my assumptions, not sourced figures. The workbook tests them in sensitivity tables.
 - The 50% passholder share is a 2021 analyst estimate whose scope could not be confirmed.
 - The baseline is a modeled estimate (Q4 2026 prices across 92 days and 2024 attendance), not a Disney-reported figure.
-- No demand response is modeled, so price sensitivity and any effect on Lightning Lane sales are not captured.
+- Demand response is tested with one hypothetical elasticity applied to all guests, not estimated from Disney data. Any effect on Lightning Lane sales is not modeled.
 - Children under 3 and annual passes are not modeled.
 - Disneyland Park only. Disney California Adventure and Disney World are out of scope.
 
