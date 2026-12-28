@@ -2,7 +2,7 @@
 
 **Author:** Charlie Muir
 
-**Download the workbook:** [Disneyland_Eticket_Pricing_Model.xlsx](Disneyland_Eticket_Pricing_Model.xlsx). Open the file page and use the download button in the top right, then open it in Excel and start on the Executive Summary tab.
+**Download the workbook:** [Disneyland_Eticket_Pricing_Model.xlsx](Disneyland_Eticket_Pricing_Model.xlsx)
 
 <details>
 <summary>Preview the Executive Summary tab (click to expand)</summary>
