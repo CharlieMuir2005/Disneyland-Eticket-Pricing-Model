@@ -4,8 +4,10 @@ Change a value here and every script uses it.
 """
 import os
 
-# Folder that holds this file, so the scripts work from any directory.
+# Folder that holds this file (the python folder), so the scripts work from any directory.
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# The repo's main folder, which holds the README and the workbook.
+REPO_DIR = os.path.dirname(BASE_DIR)
 DB_FILE = os.path.join(BASE_DIR, 'disneyland.db')
 
 # CPI-U used to move 1955 to 1959 ticket prices into 2026 dollars.

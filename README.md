@@ -2,6 +2,15 @@
 
 **Author:** Charlie Muir
 
+**Download the workbook:** [Disneyland_Eticket_Pricing_Model.xlsx](Disneyland_Eticket_Pricing_Model.xlsx). Open the file page and use the download button in the top right, then open it in Excel and start on the Executive Summary tab.
+
+<details>
+<summary>Preview the Executive Summary tab (click to expand)</summary>
+
+![Executive Summary tab of the workbook](images/executive-summary-preview.png)
+
+</details>
+
 **What if Disneyland brought back the A-E ride ticket system today?**
 
 From 1955 to 1982, Disneyland guests bought an admission ticket and then paid separately for rides using A, B, C, D and E tickets. E tickets covered the biggest attractions, which is where the phrase "E-ticket ride" comes from. This project models what a modern version of that system would cost guests and what it could earn for Disney, keeping today's admission prices in place.
@@ -176,7 +185,13 @@ Run a limited pilot of the 10-Ride Bundle, 15-Ride Bundle and E-Ticket Premium a
 | File | What it is |
 | --- | --- |
 | `Disneyland_Eticket_Pricing_Model.xlsx` | The full model: Executive Summary, Source Log, Bundles + Pricing, Family Affordability, Revenue Model, Historic vs Modern Tiers, Assumptions, Checks |
-| `images/` | The five charts shown in this README: three exported from the workbook and two heatmaps drawn from the Revenue Model grids |
+| `images/` | The pictures in this README: three charts exported from the workbook, two heatmaps drawn from the Revenue Model grids, and a preview of the Executive Summary tab |
+| `python/` | The Python and SQL side of the project: the scripts, the database and the two CSV files listed below |
+
+Inside `python/`:
+
+| File | What it is |
+| --- | --- |
 | `config.py` | The shared inputs (CPI values and tier cutoffs) that every script reads |
 | `build_db.py` | Rebuilds `disneyland.db` from scratch |
 | `classify_attractions.py` | Assigns each attraction a tier from its wait time and saves it to the database |
@@ -189,16 +204,16 @@ Run a limited pilot of the 10-Ride Bundle, 15-Ride Bundle and E-Ticket Premium a
 
 ## How to run the scripts
 
-Python 3 only, with no extra packages. Run these from the repo folder:
+Python 3 only, with no extra packages. Run these from the repo's main folder:
 
 ```
-python3 build_db.py
-python3 classify_attractions.py
-python3 final_pricing.py
-python3 validate.py
+python3 python/build_db.py
+python3 python/classify_attractions.py
+python3 python/final_pricing.py
+python3 python/validate.py
 ```
 
-`build_db.py` rebuilds `disneyland.db` from scratch (skip it to keep the existing database). `classify_attractions.py` fills the `tier` column from the wait times. `final_pricing.py` writes both CSV files. `validate.py` then checks that the database, the CSVs, the README and the workbook agree, and prints PASS or FAIL for each check. The CPI values and tier cutoffs live in `config.py`, so changing one number there changes every script. `pricing_model.py` can be run on its own to check the adjusted historic prices.
+`build_db.py` rebuilds `disneyland.db` from scratch (skip it to keep the existing database). `classify_attractions.py` fills the `tier` column from the wait times. `final_pricing.py` writes both CSV files. `validate.py` then checks that the database, the CSVs, the README and the workbook agree, and prints PASS or FAIL for each check. The CPI values and tier cutoffs live in `config.py`, so changing one number there changes every script. `python/pricing_model.py` can be run on its own to check the adjusted historic prices.
 
 `validate.py` also compares the individual ticket prices with the workbook if `openpyxl` is installed (`pip install openpyxl`) and the workbook has been opened and saved once in Excel. Inside the workbook, the Checks tab runs its own PASS/FAIL tests on the formulas.
 
