@@ -175,7 +175,7 @@ Run a limited pilot of the 10-Ride Bundle, 15-Ride Bundle and E-Ticket Premium a
 
 | File | What it is |
 | --- | --- |
-| `Disneyland_Attraction_Pricing_Model.xlsx` | The full model: Executive Summary, Source Log, Bundles + Pricing, Family Affordability, Revenue Model, Historic vs Modern Tiers, Assumptions, Checks |
+| `Disneyland_Eticket_Pricing_Model.xlsx` | The full model: Executive Summary, Source Log, Bundles + Pricing, Family Affordability, Revenue Model, Historic vs Modern Tiers, Assumptions, Checks |
 | `images/` | The five charts shown in this README: three exported from the workbook and two heatmaps drawn from the Revenue Model grids |
 | `config.py` | The shared inputs (CPI values and tier cutoffs) that every script reads |
 | `build_db.py` | Rebuilds `disneyland.db` from scratch |

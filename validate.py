@@ -17,7 +17,7 @@ from config import BASE_DIR, DB_FILE, TIERS
 from final_pricing import LAND_CSV, TIER_CSV, modern_price
 
 README = os.path.join(BASE_DIR, 'README.md')
-WORKBOOK = os.path.join(BASE_DIR, 'Disneyland_Attraction_Pricing_Model.xlsx')
+WORKBOOK = os.path.join(BASE_DIR, 'Disneyland_Eticket_Pricing_Model.xlsx')
 
 results = []
 
