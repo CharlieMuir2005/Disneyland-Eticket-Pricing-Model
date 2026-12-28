@@ -1,4 +1,4 @@
-# Disneyland Attraction Pricing Model
+# Disneyland E-Ticket Pricing Model
 
 **Author:** Charlie Muir
 
