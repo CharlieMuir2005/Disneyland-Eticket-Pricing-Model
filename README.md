@@ -4,19 +4,7 @@
 
 **What if Disneyland brought back the A-E ride ticket system today?**
 
-From 1955 to 1982, Disneyland guests bought an admission ticket and then paid separately for rides using A, B, C, D and E tickets. E tickets covered the biggest attractions, which is where the phrase "E-ticket ride" comes from. This project models what a modern version of that system would cost guests and what it could earn for Disney, with today's admission prices left in place.
-
-## Bottom line
-
-Disneyland Park day guests, Base scenario, Average-Season prices:
-
-- **Revenue:** the new system earns about $1.78B a year against $1.55B today, a gain of 14.3% (about $222M). The Conservative and Aggressive scenarios give +12.6% and +16.3%.
-- **Room for error:** attendance could fall 12.5% before revenue drops below today's level (11.2% to 14.0% across scenarios).
-- **Cost to guests:** a family of four pays $801 to $901 for a day, against $707 for today's admission alone.
-- **If guests respond to price:** the new system still matches today's revenue down to a price elasticity of about -0.88. Cutting admission raises revenue only if guests are more price-sensitive than about -0.78.
-- **Recommendation:** run a limited pilot and keep today's admission price.
-
-*Today's revenue is a modeled estimate, not a Disney-reported figure. The gain assumes attendance holds, and the elasticity figures are hypothetical.*
+From 1955 to 1982, Disneyland guests bought an admission ticket and then paid separately for rides using A, B, C, D and E tickets. E tickets covered the biggest attractions, which is where the phrase "E-ticket ride" comes from. This project models what a modern version of that system would cost guests and what it could earn for Disney, with today's admission prices left in place. **Based on my model, my proposed modern E-ticket system would raise day-guest ticket revenue by about 14.3% over today's (Base scenario), and attendance could fall 12.5% before that gain disappears.**
 
 ## How it works
 
