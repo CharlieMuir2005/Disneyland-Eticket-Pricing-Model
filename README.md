@@ -4,7 +4,9 @@
 
 **What if Disneyland brought back the A-E ride ticket system today?**
 
-From 1955 to 1982, Disneyland guests bought an admission ticket and then paid separately for rides using A, B, C, D and E tickets. E tickets covered the biggest attractions, which is where the phrase "E-ticket ride" comes from. This project models what a modern version of that system would cost guests and what it could earn for Disney, with today's admission prices left in place. **Based on my model, my proposed modern E-ticket system would raise day-guest ticket revenue by about 14.3% over today's (Base scenario), and attendance could fall 12.5% before that gain disappears.**
+From 1955 to 1982, Disneyland guests bought an admission ticket and then paid separately for rides using A, B, C, D and E tickets. E tickets covered the biggest attractions, which is where the phrase "E-ticket ride" comes from. This project models what a modern version of that system would cost guests and what it could earn for Disney, with today's admission prices left in place.
+
+**Based on my model, my proposed modern E-ticket system would raise day-guest ticket revenue by about 14.3% over today's (Base scenario), and attendance could fall 12.5% before that gain disappears.**
 
 ## How it works
 
