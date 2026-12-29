@@ -68,7 +68,7 @@ Every input is traced to the workbook's Source Log tab with its link, the date a
 
 Limitations:
 
-- Admission is held at today's price, so the revenue gain is an upper bound unless attendance responds.
+- Admission is held at today's price and attendance is held constant, so the revenue gain is a constant-attendance figure, not a forecast.
 - The break-even counts ticket revenue only. Guests lost would also skip food, merchandise and Lightning Lane, so the decline Disney could actually tolerate is smaller.
 - Today's revenue is a modeled estimate (Q4 2026 admission prices across 92 days and 2024 attendance), not a Disney-reported figure.
 - Scope is Disneyland Park only. Children under 3, annual passes and any effect on Lightning Lane sales are not modeled.
@@ -87,7 +87,7 @@ All figures are for Disneyland Park day guests at Average-Season prices.
 
 *Estimated annual day-guest ticket revenue. Today's figure is a modeled estimate, not a Disney-reported number.*
 
-With attendance flat, Disney could also cut admission prices by about 14.3% and still match today's revenue. The 14.3% gain is an upper bound, because the model keeps today's admission, adds ticket revenue on top and assumes attendance does not fall.
+With attendance flat, Disney could also cut admission prices by about 14.3% and still match today's revenue. The 14.3% gain is a constant-attendance figure, because the model keeps today's admission, adds ticket revenue on top and assumes attendance stays the same.
 
 A family of four (2 adults, 2 children) would pay $801 (10-Ride Bundle), $844 (15-Ride Bundle) or $901 (E-Ticket Premium) for a day, against $707 for today's admission. That is 13.3% to 27.5% more.
 
@@ -101,7 +101,7 @@ Run a limited pilot of the 10-Ride Bundle, 15-Ride Bundle and E-Ticket Premium a
 
 - **Lead with the 15-Ride Bundle.** It costs $2.35 per ticket against $2.42 for the 10-Ride Bundle in Average-Season, so it works as an upsell.
 - **Test the E-Ticket Premium discount.** Compare a deeper discount against 12% and measure how many guests stack the Premium on a 10-Ride Bundle.
-- **Position the E-Ticket Premium against Lightning Lane.** It works out to $12.91 to $16.14 per ride actually taken, against $20 to $40 for a Lightning Lane Single Pass.
+- **Position the E-Ticket Premium against Lightning Lane.** It works out to $12.91 to $16.14 per ride actually taken, against $20 to $40 for a Lightning Lane Single Pass. The two are not the same product: Lightning Lane speeds up access to rides, while the E-Ticket Premium pays for the rides themselves.
 - **Track what the model cannot supply:** attendance against the 12.5% break-even, unused tickets and the mix of bundle purchases. Then replace the assumed inputs, including the elasticity, with Disney's own data and rerun the model.
 
 ## Subresults: if guests respond to price
